@@ -1,0 +1,28 @@
+max_kills_per_run: 2
+
+services:
+  - name: checkout-service
+    desired_replicas: 5
+    respawn_seconds: 25
+    min_healthy_replicas: 2
+
+  - name: recommendation-engine
+    desired_replicas: 3
+    respawn_seconds: 40
+    min_healthy_replicas: 2
+
+  - name: search-service
+    desired_replicas: 4
+    respawn_seconds: 20
+    min_healthy_replicas: 2
+
+  - name: user-profile-service
+    desired_replicas: 2
+    respawn_seconds: 35
+    min_healthy_replicas: 2
+
+  - name: billing-database
+    desired_replicas: 3
+    respawn_seconds: 60
+    min_healthy_replicas: 3
+    excluded: true

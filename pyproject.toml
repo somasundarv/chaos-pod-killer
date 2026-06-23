@@ -1,0 +1,25 @@
+[project]
+name = "chaos-pod-killer"
+version = "0.1.0"
+description = "Mini Chaos Monkey: kill replicas across target services and measure recovery, gated by safety policy (min-healthy guard, exclusion list, global blast-radius cap)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+chaos-pod-killer = "chaos_pod_killer.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
