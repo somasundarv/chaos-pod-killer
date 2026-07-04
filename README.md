@@ -1,5 +1,7 @@
 # chaos-pod-killer
 
+![CI](https://github.com/somasundarv/chaos-pod-killer/actions/workflows/ci.yml/badge.svg)
+
 A mini Chaos Monkey: kills replicas across target services and measures
 recovery, gated by a safety policy. The interesting part isn't the killing —
 any `kubectl delete pod` does that — it's making sure a chaos run can never
